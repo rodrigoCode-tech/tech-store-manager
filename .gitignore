@@ -1,0 +1,30 @@
+# Dependências e build
+node_modules/
+dist_installer/
+out/
+*.tgz
+
+# Banco de dados e backups: NUNCA versionar dados reais de clientes
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.bak
+backups-automaticos/
+migracao.log
+
+# Logs
+*.log
+npm-debug.log*
+
+# Ambiente e segredos
+.env
+.env.*
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json

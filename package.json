@@ -1,0 +1,59 @@
+{
+  "name": "tech-store-manager",
+  "productName": "Tech Store Manager",
+  "version": "1.0.0",
+  "description": "Sistema de gestão para lojas de tecnologia, com PDV, vendas, estoque, clientes e assistência técnica.",
+  "main": "main.js",
+  "author": "Tech Store Manager",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.techstore.manager",
+    "productName": "Tech Store Manager",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "renderer/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Tech Store Manager"
+    },
+    "directories": {
+      "output": "dist_installer"
+    },
+    "npmRebuild": false
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

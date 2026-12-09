@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>Tech Store Manager</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="tela-carregando" class="tela-cheia">
+    <div class="stub-loading">
+      <span class="stub-loading__numero">TSM</span>
+      <span class="stub-loading__texto">Carregando sistema…</span>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell oculto">
+    <aside class="sidebar">
+      <div class="sidebar__marca">
+        <div class="sidebar__produto">
+          <img class="sidebar__produto-logo" src="assets/logo-produto.svg" alt="" />
+          <span class="sidebar__produto-nome">Tech Store Manager</span>
+        </div>
+        <div class="sidebar__loja">
+          <img class="sidebar__loja-logo oculto" id="marca-logo-loja" alt="" />
+          <span class="sidebar__loja-nome" id="marca-nome-loja"></span>
+        </div>
+        <div class="sidebar__marca-linha"></div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="#/dashboard" class="sidebar__link" data-rota="dashboard">
+          <span class="sidebar__link-icone">▦</span> Início
+        </a>
+        <a href="#/nova-os" class="sidebar__link" data-rota="nova-os">
+          <span class="sidebar__link-icone">✎</span> Nova Ordem de Serviço
+        </a>
+        <a href="#/pesquisa" class="sidebar__link" data-rota="pesquisa">
+          <span class="sidebar__link-icone">⌕</span> Pesquisar / Histórico
+        </a>
+        <a href="#/clientes" class="sidebar__link" data-rota="clientes">
+          <span class="sidebar__link-icone">☺</span> Clientes
+        </a>
+        <a href="#/produtos" class="sidebar__link oculto" data-rota="produtos" data-permissao="produtos.ver">
+          <span class="sidebar__link-icone">▤</span> Produtos
+        </a>
+        <a href="#/estoque" class="sidebar__link oculto" data-rota="estoque" data-permissao="estoque.ver">
+          <span class="sidebar__link-icone">▥</span> Estoque
+        </a>
+        <a href="#/funcionarios" class="sidebar__link oculto" data-rota="funcionarios" id="link-funcionarios">
+          <span class="sidebar__link-icone">👥</span> Funcionários
+        </a>
+        <a href="#/configuracoes" class="sidebar__link" data-rota="configuracoes">
+          <span class="sidebar__link-icone">⚙</span> Configurações
+        </a>
+      </nav>
+
+      <div class="sidebar__rodape">
+        <div class="sidebar__usuario" id="sidebar-usuario">—</div>
+        <button class="botao botao--fantasma botao--pequeno" id="botao-sair">Sair</button>
+      </div>
+    </aside>
+
+    <main class="conteudo" id="conteudo">
+      <!-- views renderizadas via JS -->
+    </main>
+  </div>
+
+  <div id="tela-login" class="tela-cheia oculto"></div>
+
+  <script src="../src/utils/dinheiro.js"></script>
+  <script src="nucleo.js"></script>
+  <script src="receipt.js"></script>
+  <script src="modulos/produtos.js"></script>
+  <script src="modulos/estoque.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
