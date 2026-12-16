@@ -45,7 +45,8 @@ Na primeira abertura o sistema pede o **nome da loja** e o **primeiro usuário a
 | Comando | O que faz |
 |---|---|
 | `npm start` | Abre o aplicativo em modo de desenvolvimento |
-| `npm test` | Roda os testes automatizados |
+| `npm test` | Roda os testes automatizados (119) |
+| `npm run test:coverage` | Roda os testes e mostra a cobertura |
 | `npm run dist` | Gera o instalador do Windows em `dist_installer/` |
 
 O instalador deve ser gerado **dentro do Windows**. Nele, quem vai usar o sistema só executa o `.exe`: não precisa de Node, Git nem internet.
@@ -94,6 +95,7 @@ docs/                       documentação detalhada
 - [Funcionalidades](docs/FUNCIONALIDADES.md): o que cada módulo faz e as regras de negócio
 - [Segurança e senhas](docs/SEGURANCA.md): papéis, permissões e recuperação de acesso
 - [Banco de dados](docs/BANCO-DE-DADOS.md): tabelas, migrações, backup e importação
+- [Testes](docs/TESTES.md): o que cada teste cobre e como acrescentar novos
 
 ## Licença
 
