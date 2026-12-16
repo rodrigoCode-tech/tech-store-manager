@@ -8,6 +8,12 @@ const { validarCpf, soDigitos } = require('../utils/documentos');
 
 const { ErroValidacao } = require('../erros');
 
+// Data e hora no fuso LOCAL da loja (nao UTC): uma OS aberta as 22h30 do dia 28
+// precisa ficar no dia 28, senao o relatorio mensal e o "OS do dia" erram.
+const dois = (n) => String(n).padStart(2, '0');
+function dataLocal(d = new Date()) { return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`; }
+function horaLocal(d = new Date()) { return `${dois(d.getHours())}:${dois(d.getMinutes())}`; }
+
 // ---------- Numero de OS ----------
 // Formato: OS-2026-000123  (reinicia a cada ano, nunca reutiliza numero)
 function gerarNumeroOS() {
@@ -174,8 +180,8 @@ function criarOrdemServico(payload, usuarioId) {
 
     const numeroOS = gerarNumeroOS();
     const agora = new Date();
-    const data = payload.data || agora.toISOString().slice(0, 10);
-    const hora = payload.hora || agora.toTimeString().slice(0, 5);
+    const data = payload.data || dataLocal(agora);
+    const hora = payload.hora || horaLocal(agora);
 
     const info = db
       .prepare(
@@ -240,6 +246,9 @@ function obterOrdemPorId(ordemId) {
 function atualizarStatusOrdem(ordemId, novoStatus, usuarioId) {
   if (!STATUS_VALIDOS.includes(novoStatus)) throw new ErroValidacao('Status inválido.');
   const db = getDb();
+  if (!db.prepare('SELECT 1 FROM ordens_servico WHERE id = ?').get(ordemId)) {
+    throw new ErroValidacao('Ordem de serviço não encontrada.');
+  }
   db.prepare(
     `UPDATE ordens_servico
      SET status = ?, atualizado_por = ?, atualizado_em = datetime('now','localtime')
@@ -289,7 +298,7 @@ function registrarLog(db, { ordemId, usuarioId, acao, detalhes }) {
 
 function obterIndicadores() {
   const db = getDb();
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = dataLocal();
 
   const abertas = db
     .prepare(
