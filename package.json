@@ -7,12 +7,14 @@
   "author": "Tech Store Manager",
   "license": "UNLICENSED",
   "private": true,
-  "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win",
-    "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-include=main.js"
-  },
+ "scripts": {
+  "start": "electron .",
+  "dist": "electron-builder --win",
+  "test": "node --test",
+  "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-include=main.js",
+  "test:unit": "node --test \"tests/*.test.js\"",
+  "test:integracao": "node --test \"tests/integracao/*.test.js\""
+},
   "dependencies": {
     "better-sqlite3": "^13.0.3",
     "bcryptjs": "^2.4.3"
