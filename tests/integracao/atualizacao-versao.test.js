@@ -9,7 +9,7 @@ const crypto = require('crypto');
 const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 const { iniciarApp } = require('../helpers/app');
-const { SCHEMA_ANTIGO } = require('../helpers/banco-legado');
+const { SCHEMA_ANTIGO } = require('../helpers/schema-antigo');
 
 const ANO = new Date().getFullYear();
 const SENHA_ANTIGA = 'SenhaAntiga@1';
